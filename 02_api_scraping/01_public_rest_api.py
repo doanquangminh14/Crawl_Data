@@ -5,8 +5,12 @@ Nội dung:
 2. Trích xuất, chuẩn hóa và xử lý danh sách đối tượng an toàn.
 """
 
+import sys
 import requests
 from typing import List, Dict, Any
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 def fetch_posts(limit: int = 5) -> List[Dict[str, Any]]:

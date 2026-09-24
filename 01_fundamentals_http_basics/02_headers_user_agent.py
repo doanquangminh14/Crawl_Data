@@ -6,8 +6,12 @@ Nội dung:
 3. Cách xoay vòng (Rotate) User-Agent ngẫu nhiên.
 """
 
+import sys
 import random
 import requests
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 # Danh sách một số User-Agent phổ biến của các trình duyệt thật
 USER_AGENTS = [

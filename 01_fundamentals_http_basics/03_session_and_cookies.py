@@ -7,9 +7,13 @@ Nội dung:
 2. Thiết lập cơ chế Retry tự động với HTTPAdapter khi mạng chập chờn.
 """
 
+import sys
 import requests
 from urllib3.util import Retry
 from requests.adapters import HTTPAdapter
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 def create_resilient_session() -> requests.Session:

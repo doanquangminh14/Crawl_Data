@@ -6,9 +6,13 @@ Nội dung:
 3. Truy vấn thống kê dữ liệu đã lưu.
 """
 
+import sys
 import sqlite3
 import os
 from typing import List, Dict, Any
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 class SQLiteStorage:

@@ -5,9 +5,13 @@ Nội dung:
 2. Crawl trang web mẫu thực tế (Books to Scrape) có cấu trúc HTML chuẩn.
 """
 
+import sys
 import requests
 from bs4 import BeautifulSoup
 from typing import List, Dict, Any
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 def parse_html_table(table_html: str) -> List[Dict[str, str]]:

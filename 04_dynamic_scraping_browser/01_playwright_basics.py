@@ -6,7 +6,11 @@ Nội dung:
 3. Chụp ảnh màn hình (Screenshot) bằng chứng.
 """
 
+import sys
 from playwright.sync_api import sync_playwright
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 def scrape_quotes_dynamic():

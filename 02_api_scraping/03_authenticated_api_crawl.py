@@ -5,9 +5,13 @@ Nội dung:
 2. Cách gửi POST JSON Payload phức tạp (Filter, Sort, Nested Query).
 """
 
+import sys
 import requests
 import json
 from typing import Dict, Any
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 def demo_authenticated_post_api():

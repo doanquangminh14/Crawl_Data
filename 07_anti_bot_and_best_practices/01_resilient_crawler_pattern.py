@@ -7,11 +7,15 @@ Nội dung:
 4. Ghi nhận nhật ký (Logging) tường minh.
 """
 
+import sys
 import time
 import random
 import logging
 import requests
 from typing import Optional, Dict, Any
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 # Cấu hình logging chuyên nghiệp
 logging.basicConfig(

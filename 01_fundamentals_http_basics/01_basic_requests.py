@@ -6,8 +6,12 @@ Nội dung:
 3. Kiểm tra Status Code và xử lý Exception an toàn
 """
 
-import requests
+import sys
 import json
+import requests
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 def demo_get_request():

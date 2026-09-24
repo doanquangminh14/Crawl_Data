@@ -6,10 +6,14 @@ Nội dung:
 3. Thêm độ trễ ngẫu nhiên (delay) giữa các trang để chống chặn.
 """
 
+import sys
 import time
 import random
 import requests
 from typing import List, Dict, Any
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 def crawl_quotes_api(max_pages: int = 5) -> List[Dict[str, Any]]:

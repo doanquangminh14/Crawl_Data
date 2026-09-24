@@ -6,11 +6,15 @@ Nội dung:
 3. Xuất ra định dạng JSON UTF-8 và CSV (Pandas).
 """
 
+import sys
 import json
 import re
 import os
 import pandas as pd
 from typing import List, Dict, Any
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 # Dữ liệu cào thô giả lập có nhiều lỗi và trùng lặp
 RAW_CRAWLED_DATA = [

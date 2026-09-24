@@ -6,10 +6,14 @@ Nội dung:
 3. Đo thời gian hoàn thành để thấy rõ sự khác biệt tốc độ.
 """
 
+import sys
 import time
 import requests
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Dict, Any, Optional
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 URL_LIST = [
     f"https://jsonplaceholder.typicode.com/posts/{i}"

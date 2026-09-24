@@ -5,10 +5,14 @@ Nội dung:
 2. Kiểm soát tải và Rate-limit với asyncio.Semaphore.
 """
 
+import sys
 import asyncio
 import time
 import httpx
 from typing import List, Dict, Any
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 URL_LIST = [
     f"https://jsonplaceholder.typicode.com/todos/{i}"

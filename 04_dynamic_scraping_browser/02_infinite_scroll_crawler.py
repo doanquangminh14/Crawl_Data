@@ -5,8 +5,12 @@ Nội dung:
 2. So sánh chiều cao trang (scrollHeight) để dừng khi tải hết bài viết.
 """
 
+import sys
 import time
 from playwright.sync_api import sync_playwright
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 def crawl_infinite_scroll(max_scroll_times: int = 5):

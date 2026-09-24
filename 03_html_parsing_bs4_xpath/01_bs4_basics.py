@@ -6,7 +6,12 @@ Nội dung:
 3. Trích xuất Text, Clean khoảng trắng và lấy Thuộc tính (Attributes).
 """
 
+import sys
 from bs4 import BeautifulSoup
+
+# Hỗ trợ hiển thị tiếng Việt UTF-8 chuẩn trên terminal Windows
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 # Đoạn mã HTML mẫu giả lập trang danh sách sản phẩm
 SAMPLE_HTML = """

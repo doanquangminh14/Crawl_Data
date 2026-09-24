@@ -6,7 +6,11 @@ Nội dung:
 3. Sử dụng thư viện lxml.html để truy vấn DOM siêu tốc.
 """
 
+import sys
 from lxml import html
+
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 SAMPLE_HTML = """
 <div id="catalog">
